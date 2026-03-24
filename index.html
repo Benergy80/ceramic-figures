@@ -3,8 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ceramic Figures - Customizable Art Dolls</title>
+    <title>Ceramic Figures — Collectible Art Dolls by ChiLab Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-cream: #FAF8F5;
+            --text-dark: #1a1a1a;
+            --text-muted: #666;
+            --accent-terracotta: #C4785E;
+            --accent-blue: #4A6FA5;
+            --card-bg: #fff;
+            --shadow-soft: 0 4px 24px rgba(0,0,0,0.06);
+            --shadow-hover: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,69 +26,156 @@
         }
 
         body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
         }
 
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 0 24px;
         }
 
+        /* Header */
         header {
+            padding: 60px 0 40px;
             text-align: center;
-            margin-bottom: 50px;
         }
 
-        h1 {
-            font-size: 3em;
-            color: #333;
-            margin-bottom: 10px;
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
         }
 
         .tagline {
-            font-size: 1.2em;
-            color: #666;
-            margin-bottom: 30px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
         }
 
-        .intro {
-            max-width: 800px;
-            margin: 0 auto 40px;
+        /* Hero */
+        .hero {
+            padding: 40px 0 60px;
             text-align: center;
-            line-height: 1.8;
-            color: #555;
         }
 
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--text-dark);
+            color: #fff;
+            border: 2px solid var(--text-dark);
+        }
+
+        .btn-primary:hover {
+            background: #333;
+            border-color: #333;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-dark);
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-dark);
+        }
+
+        /* Filter Tabs */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 24px 0;
+            margin-bottom: 16px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            background: transparent;
+            border: 1.5px solid #ddd;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-muted);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--text-dark);
+            color: var(--text-dark);
+            background: #fff;
+        }
+
+        /* Gallery */
         .gallery {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 30px;
-            margin-bottom: 50px;
+            gap: 24px;
+            padding-bottom: 80px;
         }
 
         .figure-card {
-            background: #f9f9f9;
-            border-radius: 15px;
+            background: var(--card-bg);
+            border-radius: 16px;
             overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
             cursor: pointer;
         }
 
         .figure-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
         }
 
         .figure-card img {
             width: 100%;
-            height: 300px;
+            aspect-ratio: 1;
             object-fit: cover;
             display: block;
         }
@@ -84,81 +185,125 @@
         }
 
         .figure-name {
-            font-size: 1.1em;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .figure-origin {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .figure-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .figure-price {
-            font-size: 1.3em;
-            color: #667eea;
-            font-weight: bold;
-            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--accent-terracotta);
         }
 
         .customize-btn {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: var(--text-dark);
+            color: #fff;
             border: none;
-            border-radius: 8px;
-            font-size: 1em;
+            border-radius: 100px;
             cursor: pointer;
-            transition: opacity 0.3s;
+            transition: background 0.2s ease;
         }
 
         .customize-btn:hover {
-            opacity: 0.9;
+            background: #333;
         }
 
-        .cta-section {
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .feature {
             text-align: center;
-            padding: 50px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 15px;
-            color: white;
+            padding: 24px;
         }
 
-        .cta-section h2 {
-            font-size: 2.5em;
-            margin-bottom: 20px;
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
         }
 
-        .cta-section p {
-            font-size: 1.2em;
-            margin-bottom: 30px;
-            opacity: 0.9;
+        .feature h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
         }
 
-        .cta-btn {
-            padding: 15px 40px;
-            font-size: 1.2em;
-            background: white;
-            color: #667eea;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: transform 0.3s;
+        .feature p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
         }
 
-        .cta-btn:hover {
-            transform: scale(1.05);
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
         }
 
+        .cta-box {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            border-radius: 24px;
+            padding: 60px 40px;
+            color: #fff;
+        }
+
+        .cta-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+
+        .cta-box p {
+            opacity: 0.85;
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+
+        .cta-box .btn-primary {
+            background: #fff;
+            color: var(--text-dark);
+            border-color: #fff;
+        }
+
+        .cta-box .btn-primary:hover {
+            background: var(--bg-cream);
+            border-color: var(--bg-cream);
+        }
+
+        /* Modal */
         .modal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.8);
+            inset: 0;
+            background: rgba(0,0,0,0.7);
             z-index: 1000;
             align-items: center;
             justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
         }
 
         .modal.active {
@@ -166,253 +311,460 @@
         }
 
         .modal-content {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            max-width: 600px;
-            width: 90%;
+            background: #fff;
+            border-radius: 24px;
+            max-width: 900px;
+            width: 100%;
             max-height: 90vh;
             overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modal-image {
+            position: relative;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 24px 0 0 24px;
+        }
+
+        @media (max-width: 768px) {
+            .modal-image img {
+                border-radius: 24px 24px 0 0;
+                max-height: 300px;
+            }
         }
 
         .close-btn {
-            float: right;
-            font-size: 2em;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
             cursor: pointer;
-            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .close-btn:hover {
-            color: #333;
+        .modal-details {
+            padding: 40px;
         }
 
-        .customization-options {
-            margin-top: 30px;
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .modal-origin {
+            color: var(--text-muted);
+            margin-bottom: 24px;
         }
 
         .option-group {
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
 
         .option-group label {
             display: block;
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
         }
 
         .option-group select,
         .option-group input {
             width: 100%;
-            padding: 10px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 1em;
+            padding: 12px 16px;
+            border: 1.5px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #fff;
+        }
+
+        .option-group select:focus,
+        .option-group input:focus {
+            outline: none;
+            border-color: var(--text-dark);
+        }
+
+        .modal-price {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent-terracotta);
+            margin-bottom: 24px;
+        }
+
+        .modal-cta {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-cta .btn {
+            flex: 1;
+            justify-content: center;
         }
 
         .share-section {
-            margin-top: 30px;
-            padding-top: 30px;
-            border-top: 2px solid #eee;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #eee;
+        }
+
+        .share-section h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 8px;
         }
 
         .share-btn {
-            display: inline-block;
-            margin: 5px;
-            padding: 10px 20px;
-            background: #667eea;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: opacity 0.3s;
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid #ddd;
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
         }
 
         .share-btn:hover {
-            opacity: 0.8;
+            border-color: var(--text-dark);
+            background: var(--text-dark);
+            color: #fff;
         }
 
+        /* Footer */
         footer {
+            padding: 40px 0;
             text-align: center;
-            margin-top: 50px;
-            padding-top: 30px;
-            border-top: 2px solid #eee;
-            color: #999;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 16px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>✨ Ceramic Figures Collection</h1>
-            <p class="tagline">Handcrafted Art Dolls with Customizable Patterns</p>
-        </header>
-
-        <div class="intro">
-            <p>Discover our unique collection of ceramic figurine dolls, each featuring intricate hand-painted patterns. Every piece is a work of art, combining traditional craftsmanship with modern design. Customize your own figure and share it with family and friends!</p>
+    <header>
+        <div class="container">
+            <div class="logo">Ceramic Figures</div>
+            <p class="tagline">Handcrafted collectible art dolls inspired by global ceramic traditions</p>
         </div>
+    </header>
 
-        <div class="gallery" id="gallery">
-            <!-- Figures will be loaded here by JavaScript -->
+    <section class="hero">
+        <div class="container">
+            <h1>World Heritage Collection</h1>
+            <p>Each figure celebrates a unique ceramic tradition — from Japanese Kintsugi to Mexican Talavera, Korean Celadon to African Kente. Customize yours and make it a meaningful gift.</p>
+            <div class="hero-cta">
+                <a href="#gallery" class="btn btn-primary">Browse Collection</a>
+                <a href="#customize" class="btn btn-secondary">How It Works</a>
+            </div>
         </div>
+    </section>
 
-        <div class="cta-section">
-            <h2>Create Your Custom Figure</h2>
-            <p>Choose your favorite pattern, select colors, and add a personal message to create a one-of-a-kind ceramic figure</p>
-            <button class="cta-btn" onclick="openCustomizer()">Start Customizing</button>
+    <section id="gallery">
+        <div class="container">
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Designs</button>
+                <button class="filter-btn" data-filter="asian">Asian</button>
+                <button class="filter-btn" data-filter="european">European</button>
+                <button class="filter-btn" data-filter="americas">Americas</button>
+                <button class="filter-btn" data-filter="global">Global</button>
+                <button class="filter-btn" data-filter="new">✨ New</button>
+            </div>
+            <div class="gallery" id="gallery-grid">
+                <!-- Figures loaded via JS -->
+            </div>
         </div>
+    </section>
 
-        <footer>
-            <p>&copy; 2026 Ceramic Figures Collection | Crafted with care by Ben Stagl & ChiLab Studio</p>
-        </footer>
-    </div>
+    <section class="features" id="customize">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Choose Your Pattern</h3>
+                    <p>40 unique designs celebrating ceramic traditions from around the world.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✍️</div>
+                    <h3>Add Personalization</h3>
+                    <p>Include a name, date, or message to make it uniquely yours.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📦</div>
+                    <h3>Gift-Ready Packaging</h3>
+                    <p>Each figure arrives in beautiful packaging, ready to share.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Share the Story</h3>
+                    <p>Every design comes with a card explaining its cultural heritage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Create a Custom Collection</h2>
+                <p>Ordering 5+ figures? Contact us for bulk pricing and custom pattern requests.</p>
+                <a href="mailto:ben@chilabstudio.com" class="btn btn-primary">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Ceramic Figures Collection — Crafted by <a href="https://chilabstudio.com" target="_blank">ChiLab Studio</a></p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
     <div class="modal" id="customizer-modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeCustomizer()">&times;</span>
-            <h2 id="modal-title">Customize Your Figure</h2>
-            <img id="modal-image" src="" style="width: 100%; border-radius: 10px; margin: 20px 0;">
-            
-            <div class="customization-options">
+            <div class="modal-image">
+                <img id="modal-image" src="" alt="">
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-details">
+                <h2 class="modal-title" id="modal-title">Figure Name</h2>
+                <p class="modal-origin" id="modal-origin">Cultural origin</p>
+
                 <div class="option-group">
-                    <label>Pattern Style:</label>
-                    <select id="pattern-select">
-                        <option>Botanical</option>
-                        <option>Geometric</option>
-                        <option>Floral</option>
-                        <option>Ocean Waves</option>
-                        <option>Traditional</option>
-                        <option>Celestial</option>
-                        <option>Art Deco</option>
-                        <option>Nature</option>
+                    <label>Size</label>
+                    <select id="size-select" onchange="updatePrice()">
+                        <option value="85">Small (6") — $85</option>
+                        <option value="125" selected>Medium (8") — $125</option>
+                        <option value="175">Large (10") — $175</option>
                     </select>
                 </div>
 
                 <div class="option-group">
-                    <label>Primary Color:</label>
-                    <select id="color-select">
-                        <option>Blue</option>
-                        <option>Green</option>
-                        <option>Red</option>
-                        <option>Yellow</option>
-                        <option>Purple</option>
-                        <option>Pink</option>
-                        <option>Orange</option>
-                        <option>Turquoise</option>
-                    </select>
-                </div>
-
-                <div class="option-group">
-                    <label>Personalization (optional):</label>
+                    <label>Personalization (optional)</label>
                     <input type="text" id="personalization" placeholder="Add a name or message...">
                 </div>
 
-                <div class="option-group">
-                    <label>Size:</label>
-                    <select id="size-select">
-                        <option>Small (6 inches) - $85</option>
-                        <option selected>Medium (8 inches) - $125</option>
-                        <option>Large (10 inches) - $175</option>
-                    </select>
+                <div class="modal-price" id="modal-price">$125</div>
+
+                <div class="modal-cta">
+                    <button class="btn btn-primary" onclick="addToCart()">Add to Cart</button>
                 </div>
 
-                <button class="customize-btn" style="margin-top: 20px;" onclick="addToCart()">Add to Cart - $125</button>
-            </div>
-
-            <div class="share-section">
-                <h3>Share This Design:</h3>
-                <a href="#" class="share-btn" onclick="shareOnFacebook()">📘 Facebook</a>
-                <a href="#" class="share-btn" onclick="shareOnTwitter()">🐦 Twitter</a>
-                <a href="#" class="share-btn" onclick="shareOnPinterest()">📌 Pinterest</a>
-                <a href="#" class="share-btn" onclick="shareViaEmail()">✉️ Email</a>
+                <div class="share-section">
+                    <h4>Share this design</h4>
+                    <div class="share-buttons">
+                        <button class="share-btn" onclick="share('facebook')" title="Facebook">📘</button>
+                        <button class="share-btn" onclick="share('twitter')" title="Twitter">🐦</button>
+                        <button class="share-btn" onclick="share('pinterest')" title="Pinterest">📌</button>
+                        <button class="share-btn" onclick="share('email')" title="Email">✉️</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
         const figures = [
-            { name: "Green Botanical", pattern: "Botanical leaves and vines", price: 125, image: "figure_01_green_botanical---4a86a4f9-615c-4fcb-b9d6-f89f7508fdb5.png" },
-            { name: "Purple Geometric", pattern: "Diamond patterns with gold accents", price: 125, image: "figure_02_purple_geometric---57072716-caae-4428-a4c7-cf2d6b9b7963.png" },
-            { name: "Pink Cherry Blossom", pattern: "Delicate floral designs", price: 125, image: "figure_03_pink_cherry_blossom---7ccce72e-0c50-402b-848c-7fc9279ccdf0.png" },
-            { name: "Turquoise Waves", pattern: "Ocean-inspired patterns", price: 125, image: "figure_04_turquoise_waves---5429ce36-0339-4d23-8c50-0860f989cd44.png" },
-            { name: "Red Chinese", pattern: "Traditional clouds and motifs", price: 125, image: "figure_05_red_chinese---7f9eadec-f60e-4c75-b01e-e923281bebad.png" },
-            { name: "Navy Stars", pattern: "Constellation and celestial patterns", price: 125, image: "figure_06_navy_stars---b6935469-8c87-44e6-8713-941985ff5ede.png" },
-            { name: "Coral Tropical", pattern: "Tropical flowers", price: 125, image: "figure_07_coral_tropical---b735e98e-6f53-4dd4-932e-5ac0cb47c8ba.png" },
-            { name: "Mint Art Deco", pattern: "Geometric art deco patterns", price: 125, image: "figure_08_mint_artdeco---367952ca-6262-436f-86c4-a9494aa1db68.png" },
-            { name: "Zebra Stripes", pattern: "Bold black and white stripes", price: 125, image: "figure_09_zebra_stripes---c6d3f33b-7ec2-4952-8eb3-0c9cfb9ddf85.png" },
-            { name: "Lavender Butterfly", pattern: "Butterflies and garden", price: 125, image: "figure_10_lavender_butterfly---00312508-ade6-4fb0-a35f-f07b6fd8d3b4.png" },
-            { name: "Burgundy Victorian", pattern: "Victorian floral damask", price: 125, image: "figure_11_burgundy_victorian---9cd5094d-b009-4031-abeb-b3d96f59ad8f.png" },
-            { name: "Yellow Sunflower", pattern: "Sunflowers and bees", price: 125, image: "figure_12_yellow_sunflower---276f3074-72b5-4ffa-af9e-9d4ec80d4e00.png" },
-            { name: "Emerald Peacock", pattern: "Peacock feather patterns", price: 125, image: "figure_13_emerald_peacock---46b6c360-ad5c-4d7c-b7ba-ee0f186d6461.png" },
-            { name: "Orange Autumn", pattern: "Autumn leaves and acorns", price: 125, image: "figure_14_orange_autumn---023afd0a-c5eb-40d0-8b76-5335b94472d0.png" },
-            { name: "Sapphire Delft", pattern: "Delft windmill and tulips", price: 125, image: "figure_15_sapphire_delft---1ee4f1a3-e7ad-4c53-82b3-01e9c24416df.png" },
-            { name: "Rose Art Nouveau", pattern: "Art nouveau floral swirls", price: 125, image: "figure_16_rose_artnouveau---fe33c72a-c895-4686-8566-51d31069f81a.png" },
-            { name: "Indigo Batik", pattern: "Indonesian batik patterns", price: 125, image: "figure_17_indigo_batik---8b818776-4424-4c4b-b6fd-d8b6320c7f98.png" },
-            { name: "Lime Bamboo", pattern: "Bamboo and panda", price: 125, image: "figure_18_lime_bamboo---d6364df0-a96e-4c3e-9fc7-1238ad20e622.png" },
-            { name: "Gray Celestial", pattern: "Moon phases and stars", price: 125, image: "figure_19_gray_celestial---bd1839c7-36a1-4b3a-bf03-acebfe825a0c.png" },
-            { name: "Rainbow Clouds", pattern: "Rainbow gradient and clouds", price: 125, image: "figure_20_rainbow_clouds---3739c2d1-cce8-4ac3-9f77-54cf82ad232c.png" }
+            // Original Collection
+            { name: "Green Botanical", origin: "Nature-inspired", category: "global", price: 125, image: "figure_01_green_botanical---4a86a4f9-615c-4fcb-b9d6-f89f7508fdb5.png", isNew: false },
+            { name: "Purple Geometric", origin: "Art Deco", category: "european", price: 125, image: "figure_02_purple_geometric---57072716-caae-4428-a4c7-cf2d6b9b7963.png", isNew: false },
+            { name: "Pink Cherry Blossom", origin: "Japanese-inspired", category: "asian", price: 125, image: "figure_03_pink_cherry_blossom---7ccce72e-0c50-402b-848c-7fc9279ccdf0.png", isNew: false },
+            { name: "Turquoise Waves", origin: "Ocean motif", category: "global", price: 125, image: "figure_04_turquoise_waves---5429ce36-0339-4d23-8c50-0860f989cd44.png", isNew: false },
+            { name: "Red Chinese", origin: "Traditional Chinese", category: "asian", price: 125, image: "figure_05_red_chinese---7f9eadec-f60e-4c75-b01e-e923281bebad.png", isNew: false },
+            { name: "Navy Stars", origin: "Celestial", category: "global", price: 125, image: "figure_06_navy_stars---b6935469-8c87-44e6-8713-941985ff5ede.png", isNew: false },
+            { name: "Coral Tropical", origin: "Tropical flora", category: "global", price: 125, image: "figure_07_coral_tropical---b735e98e-6f53-4dd4-932e-5ac0cb47c8ba.png", isNew: false },
+            { name: "Mint Art Deco", origin: "1920s Art Deco", category: "european", price: 125, image: "figure_08_mint_artdeco---367952ca-6262-436f-86c4-a9494aa1db68.png", isNew: false },
+            { name: "Zebra Stripes", origin: "African-inspired", category: "global", price: 125, image: "figure_09_zebra_stripes---c6d3f33b-7ec2-4952-8eb3-0c9cfb9ddf85.png", isNew: false },
+            { name: "Lavender Butterfly", origin: "Garden motif", category: "global", price: 125, image: "figure_10_lavender_butterfly---00312508-ade6-4fb0-a35f-f07b6fd8d3b4.png", isNew: false },
+            { name: "Burgundy Victorian", origin: "Victorian Era", category: "european", price: 125, image: "figure_11_burgundy_victorian---9cd5094d-b009-4031-abeb-b3d96f59ad8f.png", isNew: false },
+            { name: "Yellow Sunflower", origin: "Nature-inspired", category: "global", price: 125, image: "figure_12_yellow_sunflower---276f3074-72b5-4ffa-af9e-9d4ec80d4e00.png", isNew: false },
+            { name: "Emerald Peacock", origin: "Indian-inspired", category: "asian", price: 125, image: "figure_13_emerald_peacock---46b6c360-ad5c-4d7c-b7ba-ee0f186d6461.png", isNew: false },
+            { name: "Orange Autumn", origin: "Seasonal", category: "global", price: 125, image: "figure_14_orange_autumn---023afd0a-c5eb-40d0-8b76-5335b94472d0.png", isNew: false },
+            { name: "Sapphire Delft", origin: "Dutch Delftware", category: "european", price: 125, image: "figure_15_sapphire_delft---1ee4f1a3-e7ad-4c53-82b3-01e9c24416df.png", isNew: false },
+            { name: "Rose Art Nouveau", origin: "Art Nouveau", category: "european", price: 125, image: "figure_16_rose_artnouveau---fe33c72a-c895-4686-8566-51d31069f81a.png", isNew: false },
+            { name: "Indigo Batik", origin: "Indonesian Batik", category: "asian", price: 125, image: "figure_17_indigo_batik---8b818776-4424-4c4b-b6fd-d8b6320c7f98.png", isNew: false },
+            { name: "Lime Bamboo", origin: "East Asian", category: "asian", price: 125, image: "figure_18_lime_bamboo---d6364df0-a96e-4c3e-9fc7-1238ad20e622.png", isNew: false },
+            { name: "Gray Celestial", origin: "Astronomical", category: "global", price: 125, image: "figure_19_gray_celestial---bd1839c7-36a1-4b3a-bf03-acebfe825a0c.png", isNew: false },
+            { name: "Rainbow Clouds", origin: "Whimsical", category: "global", price: 125, image: "figure_20_rainbow_clouds---3739c2d1-cce8-4ac3-9f77-54cf82ad232c.png", isNew: false },
+            
+            // NEW World Heritage Collection
+            { name: "Kintsugi Gold", origin: "Japanese Kintsugi — The art of precious scars", category: "asian", price: 145, image: "figure_21_kintsugi_gold.png", isNew: true },
+            { name: "Talavera Mexican", origin: "Mexican Talavera — Puebla folk art tradition", category: "americas", price: 125, image: "figure_22_talavera_mexican.png", isNew: true },
+            { name: "Scandinavian Modern", origin: "Nordic mid-century design", category: "european", price: 125, image: "figure_23_scandinavian_modern.png", isNew: true },
+            { name: "Moroccan Zellige", origin: "Moroccan tilework — Geometric tessellation", category: "global", price: 135, image: "figure_24_moroccan_zellige.png", isNew: true },
+            { name: "Arts & Crafts", origin: "William Morris — English botanical", category: "european", price: 125, image: "figure_25_arts_crafts.png", isNew: true },
+            { name: "Greek Meander", origin: "Ancient Greek pottery — Key pattern", category: "european", price: 135, image: "figure_26_greek_meander.png", isNew: true },
+            { name: "Korean Celadon", origin: "Korean celadon — Jade crackle glaze", category: "asian", price: 145, image: "figure_27_korean_celadon.png", isNew: true },
+            { name: "Southwest Native", origin: "Native American — Southwestern zigzag", category: "americas", price: 135, image: "figure_28_southwest_native.png", isNew: true },
+            { name: "Chinoiserie", origin: "Chinese porcelain — Birds and blossoms", category: "asian", price: 135, image: "figure_29_chinoiserie.png", isNew: true },
+            { name: "Deco Sunburst", origin: "Art Deco — 1920s glamour", category: "european", price: 145, image: "figure_30_deco_sunburst.png", isNew: true },
+            { name: "Ukrainian Pysanka", origin: "Ukrainian Easter egg — Symbolic geometry", category: "european", price: 135, image: "figure_31_ukrainian_pysanka.png", isNew: true },
+            { name: "Italian Majolica", origin: "Italian tin-glaze — Renaissance flourishes", category: "european", price: 135, image: "figure_32_italian_majolica.png", isNew: true },
+            { name: "Memphis 80s", origin: "Memphis Design — Postmodern pop", category: "global", price: 125, image: "figure_33_memphis_80s.png", isNew: true },
+            { name: "Shibori Indigo", origin: "Japanese tie-dye — Organic resist patterns", category: "asian", price: 135, image: "figure_34_shibori_indigo.png", isNew: true },
+            { name: "Persian Iznik", origin: "Ottoman Iznik — Turquoise tulips", category: "asian", price: 145, image: "figure_35_persian_iznik.png", isNew: true },
+            { name: "African Kente", origin: "Ghanaian Kente — Royal cloth tradition", category: "global", price: 135, image: "figure_36_african_kente.png", isNew: true },
+            { name: "Nordic Fair Isle", origin: "Scandinavian knit — Winter snowflake", category: "european", price: 125, image: "figure_37_nordic_fairisle.png", isNew: true },
+            { name: "French Toile", origin: "Toile de Jouy — Pastoral scenes", category: "european", price: 135, image: "figure_38_french_toile.png", isNew: true },
+            { name: "Aboriginal Dots", origin: "Australian Indigenous — Dreamtime art", category: "global", price: 145, image: "figure_39_aboriginal_dots.png", isNew: true },
+            { name: "Cosmic Galaxy", origin: "Space — Nebula dreamscape", category: "global", price: 135, image: "figure_40_cosmic_galaxy.png", isNew: true }
         ];
 
         let currentFigure = null;
+        let activeFilter = 'all';
 
-        function loadGallery() {
-            const gallery = document.getElementById('gallery');
-            figures.forEach((figure, index) => {
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+            
+            const filtered = figures.filter(f => {
+                if (filter === 'all') return true;
+                if (filter === 'new') return f.isNew;
+                return f.category === filter;
+            });
+
+            filtered.forEach((figure, index) => {
+                const realIndex = figures.indexOf(figure);
                 const card = document.createElement('div');
                 card.className = 'figure-card';
-                card.onclick = () => openCustomizer(index);
+                card.onclick = () => openModal(realIndex);
                 card.innerHTML = `
-                    <img src="${figure.image}" alt="${figure.name}">
+                    <img src="${figure.image}" alt="${figure.name}" loading="lazy">
                     <div class="figure-info">
-                        <div class="figure-name">${figure.name}</div>
-                        <div class="figure-price">$${figure.price}</div>
-                        <button class="customize-btn">Customize</button>
+                        <div class="figure-name">${figure.isNew ? '✨ ' : ''}${figure.name}</div>
+                        <div class="figure-origin">${figure.origin}</div>
+                        <div class="figure-footer">
+                            <span class="figure-price">$${figure.price}</span>
+                            <button class="customize-btn">Customize</button>
+                        </div>
                     </div>
                 `;
-                gallery.appendChild(card);
+                grid.appendChild(card);
             });
         }
 
-        function openCustomizer(index = 0) {
-            currentFigure = figures[index];
-            document.getElementById('modal-title').textContent = `Customize: ${currentFigure.name}`;
-            document.getElementById('modal-image').src = currentFigure.image;
-            document.getElementById('customizer-modal').classList.add('active');
+        function setupFilters() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeFilter = btn.dataset.filter;
+                    renderGallery(activeFilter);
+                });
+            });
         }
 
-        function closeCustomizer() {
+        function openModal(index) {
+            currentFigure = figures[index];
+            document.getElementById('modal-title').textContent = currentFigure.name;
+            document.getElementById('modal-origin').textContent = currentFigure.origin;
+            document.getElementById('modal-image').src = currentFigure.image;
+            document.getElementById('modal-image').alt = currentFigure.name;
+            updatePrice();
+            document.getElementById('customizer-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
             document.getElementById('customizer-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updatePrice() {
+            const sizePrice = parseInt(document.getElementById('size-select').value);
+            document.getElementById('modal-price').textContent = `$${sizePrice}`;
         }
 
         function addToCart() {
-            const pattern = document.getElementById('pattern-select').value;
-            const color = document.getElementById('color-select').value;
+            const size = document.getElementById('size-select').selectedOptions[0].text;
             const personalization = document.getElementById('personalization').value;
-            const size = document.getElementById('size-select').value;
+            const price = document.getElementById('size-select').value;
             
-            alert(`Added to cart!\n\nFigure: ${currentFigure.name}\nPattern: ${pattern}\nColor: ${color}\nSize: ${size}\nPersonalization: ${personalization || 'None'}`);
+            alert(`Added to cart!\n\n${currentFigure.name}\n${size}\n${personalization ? 'Personalization: ' + personalization : 'No personalization'}\n\nTotal: $${price}`);
         }
 
-        function shareOnFacebook() {
-            window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank');
+        function share(platform) {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(`Check out this ${currentFigure.name} ceramic figure!`);
+            
+            const urls = {
+                facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+                twitter: `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+                pinterest: `https://pinterest.com/pin/create/button/?url=${url}&media=${encodeURIComponent(currentFigure.image)}&description=${text}`,
+                email: `mailto:?subject=${text}&body=Check it out: ${decodeURIComponent(url)}`
+            };
+            
+            if (platform === 'email') {
+                window.location.href = urls[platform];
+            } else {
+                window.open(urls[platform], '_blank', 'width=600,height=400');
+            }
         }
 
-        function shareOnTwitter() {
-            const text = `Check out this beautiful ${currentFigure.name} ceramic figure!`;
-            window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(window.location.href), '_blank');
-        }
+        // Close modal on escape or background click
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        document.getElementById('customizer-modal').addEventListener('click', e => {
+            if (e.target.id === 'customizer-modal') closeModal();
+        });
 
-        function shareOnPinterest() {
-            window.open('https://pinterest.com/pin/create/button/?url=' + encodeURIComponent(window.location.href) + '&media=' + encodeURIComponent(currentFigure.image) + '&description=' + encodeURIComponent(currentFigure.name), '_blank');
-        }
-
-        function shareViaEmail() {
-            const subject = 'Check out this ceramic figure!';
-            const body = `I found this beautiful ${currentFigure.name} ceramic figure. Check it out at ${window.location.href}`;
-            window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        }
-
-        // Load gallery on page load
-        window.onload = loadGallery;
+        // Init
+        renderGallery();
+        setupFilters();
     </script>
 </body>
 </html>
